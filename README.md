@@ -129,10 +129,38 @@ those were **confirmed** by a sandbox test, **false alarms** (bugs reported on c
 files) and extra reports on buggy files. It needs a real `OPENAI_API_KEY` and makes
 roughly 20–35 OpenAI calls.
 
-**Results:** none yet. The evaluation has not been run with a real model.
-The scoring logic was only checked with a fake LLM, and the sample answers were checked
-by running hand-written tests in the sandbox (all 15 buggy samples fail, all 5 correct
-ones pass).
+The sample answers were checked by running hand-written tests in the sandbox
+(all 15 buggy samples fail, all 5 correct ones pass).
+
+### Results
+
+Three runs with `gpt-4o-mini` on 2026-12-31 (about 2.5 minutes per run):
+
+| | Run 1 | Run 2 | Run 3 | **Total** |
+|---|---|---|---|---|
+| Bugs caught (recall) | 14/15 | 15/15 | 14/15 | **43/45 (96%)** |
+| Caught and confirmed by a sandbox test | 12/15 | 13/15 | 12/15 | **37/45 (82%)** |
+| Correct files wrongly flagged (false alarms) | 4/5 | 2/5 | 3/5 | **9/15 (60%)** |
+| Reported bugs that were real (precision) | 14/18 | 15/17 | 14/17 | **43/52 (83%)** |
+| Files judged correctly (accuracy) | 15/20 | 18/20 | 16/20 | **49/60 (82%)** |
+
+What we observed:
+
+- Every caught bug was reported on the exact expected line, and there were no extra
+  reports on buggy files.
+- `is_palindrome` (case not ignored) was missed in 2 of 3 runs.
+- `remove_duplicates` was caught but never confirmed. The model's test used small
+  integers, which `set()` happens to keep in order, so the test passed.
+  `count_vowels` was unconfirmed in 2 of 3 runs.
+- False alarms repeated: `is_prime` and `flatten` in 3/3 runs, `capitalize_words` in 2/3,
+  `square` in 1/3, `gcd` never. Typical reasons: "no input validation", or an incorrect
+  claim that `is_prime` can loop forever.
+- In one inspected run, a false alarm on `flatten` was **confirmed**. The model's test
+  wrongly expected a `TypeError` for string input, so the test failed. (The evaluator
+  doesn't record a status for false alarms, so how often this happens isn't measured.)
+- Results vary between runs, so a single run is not a reliable score.
+
+With only 20 one-function samples, these numbers are a rough signal, not a benchmark.
 
 ## Limitations
 
