@@ -1,0 +1,22 @@
+{
+  "bug_01_factorial.py": {"has_bug": true, "lines": [4], "bug": "range(1, n) skips n, so factorial(3) returns 2"},
+  "bug_02_is_even.py": {"has_bug": true, "lines": [3], "bug": "checks == 1 instead of == 0"},
+  "bug_03_max_value.py": {"has_bug": true, "lines": [3], "bug": "starts at 0, so an all-negative list returns 0"},
+  "bug_04_reverse_string.py": {"has_bug": true, "lines": [3], "bug": "text[:-1] drops the last character instead of reversing"},
+  "bug_05_count_vowels.py": {"has_bug": true, "lines": [5], "bug": "upper-case vowels are not counted"},
+  "bug_06_add_item.py": {"has_bug": true, "lines": [1, 3], "bug": "mutable default list is shared between calls"},
+  "bug_07_is_palindrome.py": {"has_bug": true, "lines": [3], "bug": "does not ignore case"},
+  "bug_08_celsius.py": {"has_bug": true, "lines": [3], "bug": "subtracts 32 instead of adding it"},
+  "bug_09_binary_search.py": {"has_bug": true, "lines": [4], "bug": "low < high should be <=, so some targets are missed"},
+  "bug_10_sum_evens.py": {"has_bug": true, "lines": [6], "bug": "total = n replaces the total instead of adding"},
+  "bug_11_last_item.py": {"has_bug": true, "lines": [3], "bug": "items[len(items)] is out of range"},
+  "bug_12_word_count.py": {"has_bug": true, "lines": [3], "bug": "split(\" \") miscounts multiple spaces, tabs and empty text"},
+  "bug_13_remove_duplicates.py": {"has_bug": true, "lines": [3], "bug": "set() does not keep the original order"},
+  "bug_14_safe_divide.py": {"has_bug": true, "lines": [5], "bug": "// does integer division instead of /"},
+  "bug_15_clamp.py": {"has_bug": true, "lines": [6], "bug": "returns low instead of high when value is too big"},
+  "ok_01_square.py": {"has_bug": false},
+  "ok_02_is_prime.py": {"has_bug": false},
+  "ok_03_capitalize_words.py": {"has_bug": false},
+  "ok_04_gcd.py": {"has_bug": false},
+  "ok_05_flatten.py": {"has_bug": false}
+}

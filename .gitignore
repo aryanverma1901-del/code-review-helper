@@ -1,0 +1,8 @@
+# Files and folders git should ignore.
+.env
+
+# Virtual environment and Python cache files
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/

@@ -1,0 +1,23 @@
+# Python packages this project needs (install with: pip install -r requirements.txt).
+
+# Web API
+fastapi
+uvicorn
+
+# Data models
+pydantic
+
+# Reads the .env file
+python-dotenv
+
+# AI agents and LLM
+langgraph
+openai
+
+# Web UI (requests lets the UI call our API)
+streamlit
+requests
+
+# Linting and testing
+ruff
+pytest
